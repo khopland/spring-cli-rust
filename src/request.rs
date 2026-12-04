@@ -12,7 +12,7 @@ pub struct ResponseStep {
 pub fn get_options(url: &str) -> Result<serde_json::Value> {
     let url = Url::from_str(url)?.join("/metadata/config")?;
 
-    println!("getting parameter from {}", &url);
+    println!("getting parameter from {url}");
     ureq::get(url.as_str())
         .call()?
         .body_mut()
@@ -89,7 +89,7 @@ mod test {
 
         let res = get_zip(
             &server.url("/"),
-            &vec![ResponseStep {
+            &[ResponseStep {
                 step: Step {
                     name: "type".to_owned(),
                     kind: StepKind::Action {
