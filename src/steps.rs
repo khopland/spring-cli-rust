@@ -356,33 +356,30 @@ mod test {
 
         assert_eq!(steps.len(), 2);
 
-        let _ = steps
-            .iter()
-            .map(|s| match &s.kind {
-                StepKind::Text { default } => {
-                    assert_eq!(&s.name, &"dep".to_owned());
-                    assert_eq!(default, &"test".to_owned());
-                }
-                StepKind::SingleSelect { default, values } => {
-                    assert_eq!(&s.name, &"language".to_owned());
-                    assert_eq!(default, &"java".to_owned());
-                    assert_eq!(
-                        values,
-                        &vec![
-                            Item::new_default("java".to_owned(), "Java".to_owned()),
-                            Item::new_default("kotlin".to_owned(), "Kotlin".to_owned()),
-                            Item::new_default("groovy".to_owned(), "Groovy".to_owned())
-                        ]
-                    );
-                }
-                StepKind::Action { .. } => {
-                    panic!("not in test data")
-                }
-                StepKind::MultiSelect { .. } => {
-                    panic!("not in test data")
-                }
-            })
-            .collect::<()>();
+        steps.iter().for_each(|s| match &s.kind {
+            StepKind::Text { default } => {
+                assert_eq!(&s.name, &"dep".to_owned());
+                assert_eq!(default, &"test".to_owned());
+            }
+            StepKind::SingleSelect { default, values } => {
+                assert_eq!(&s.name, &"language".to_owned());
+                assert_eq!(default, &"java".to_owned());
+                assert_eq!(
+                    values,
+                    &vec![
+                        Item::new_default("java".to_owned(), "Java".to_owned()),
+                        Item::new_default("kotlin".to_owned(), "Kotlin".to_owned()),
+                        Item::new_default("groovy".to_owned(), "Groovy".to_owned())
+                    ]
+                );
+            }
+            StepKind::Action { .. } => {
+                panic!("not in test data")
+            }
+            StepKind::MultiSelect { .. } => {
+                panic!("not in test data")
+            }
+        });
     }
 
     #[test]
